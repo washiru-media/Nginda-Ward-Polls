@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Maragua Politics Polls</title>
+
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+:root {
+    --dark-green: #0b5d1e;
+    --black: #000;
+    --white: #fff;
+}
+
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(160deg, #f4f6f5, #dfeee3);
+    color: #222;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 20px;
+}
+
+h1 {
+    text-align: center;
+    color: var(--black);
+    font-size: 36px;
+    font-weight: 700;
+}
+
+h2 {
+    text-align: center;
+    color: var(--dark-green);
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.support {
+    text-align: center;
+    font-weight: 700;
+    color: white;
+    background: var(--dark-green);
+    padding: 10px;
+    border-radius: 8px;
+    margin: 15px 0;
+}
+
+.mission {
+    text-align: center;
+    font-weight: 700;
+    font-style: italic;
+    margin-bottom: 25px;
+}
+
+.poll-box {
+    background: white;
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.candidate {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid #eee;
+    font-size: 15px;
+}
+
+.candidate:last-child {
+    border-bottom: none;
+}
+
+.charts {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.share-buttons {
+    text-align: center;
+    margin: 30px 0;
+}
+
+.share-buttons a {
+    display: inline-block;
+    margin: 8px;
+    padding: 12px 18px;
+    border-radius: 30px;
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.whatsapp { background: #25D366; }
+.facebook { background: #1877F2; }
+
+footer {
+    text-align: center;
+    margin: 30px 0 10px;
+    font-size: 14px;
+    color: #444;
+}
+
+/* Desktop layout */
+@media(min-width: 768px) {
+    .charts {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<h1>Maragua Politics Polls</h1>
+<h2>Nginda Ward – Most Preferred MCA Candidate 2027</h2>
+
+<div class="support">
+SUPPORT US : 0724253280 (FRANCIS KIMANI)
+</div>
+
+<div class="mission">
+"We are working towards making the best online polling system"
+</div>
+
+<div class="poll-box" id="pollResults"></div>
+
+<div class="charts">
+    <canvas id="pieChart"></canvas>
+    <canvas id="barChart"></canvas>
+</div>
+
+<div class="share-buttons">
+    <a class="whatsapp" 
+       href="https://wa.me/?text=Check%20out%20Nginda%20Ward%20MCA%202027%20polls%20on%20Maragua%20Politics%20Polls"
+       target="_blank">Share on WhatsApp</a>
+
+    <a class="facebook"
+       href="https://www.facebook.com/sharer/sharer.php?u=https://your-vercel-url.vercel.app"
+       target="_blank">Share on Facebook</a>
+</div>
+
+<footer>
+Sample Size: <strong>12,000 Voters</strong>
+</footer>
+
+</div>
+
+<script>
+const totalVotes = 12000;
+
+const candidates = [
+    { name: "Mwangi WA Mpesa", percent: 47 },
+    { name: "Kinuthia Ngunjiri", percent: 28 },
+    { name: "THAIRU Wangendo", percent: 4 },
+    { name: "Zabron Machugu", percent: 13 },
+    { name: "Engr Martin", percent: 5 },
+    { name: "Not Decided", percent: 3 }
+];
+
+const pollDiv = document.getElementById("pollResults");
+
+candidates.forEach(c => {
+    const votes = Math.round((c.percent / 100) * totalVotes);
+    pollDiv.innerHTML += `
+        <div class="candidate">
+            <span>⬜ ${c.name}</span>
+            <span>${c.percent}% (${votes.toLocaleString()})</span>
+        </div>
+    `;
+});
+
+const labels = candidates.map(c => c.name);
+const votes = candidates.map(c => Math.round((c.percent / 100) * totalVotes));
+
+/* Pie Chart */
+new Chart(document.getElementById("pieChart"), {
+    type: "pie",
+    data: {
+        labels,
+        datasets: [{
+            data: votes,
+            backgroundColor: [
+                "#000000",
+                "#0b5d1e",
+                "#1f77b4",
+                "#6f42c1",
+                "#8b4513",
+                "#17a2b8"
+            ]
+        }]
+    }
+});
+
+/* Bar Chart – Requested Colors */
+new Chart(document.getElementById("barChart"), {
+    type: "bar",
+    data: {
+        labels,
+        datasets: [{
+            label: "Votes",
+            data: votes,
+            backgroundColor: [
+                "black",
+                "green",
+                "blue",
+                "purple",
+                "brown",
+                "lightblue",
+                "yellow"
+            ]
+        }]
+    }
+});
+</script>
+
+</body>
+</html>
